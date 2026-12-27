@@ -19,14 +19,14 @@ export default function HeroSection({ onOpenResume, onOpenLightbox }: HeroSectio
           <div className="lg:col-span-6 flex flex-col justify-between py-1">
             <div>
               <h1 className="font-serif text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.08] tracking-tight text-[#111827] font-medium mb-6">
-                Intentional course architecture and aligned assessment at scale.
+                An Pfister Instructional Design Portfolio
               </h1>
 
               <p className="text-[16px] leading-[1.65] text-[#4B5563] max-w-[58ch] mb-8">
-                Over a decade designing higher education degree programs, faculty development
-                workshops, and accessible Canvas and DesignPlus templates. Grounded in andragogy,
-                backward design, WCAG 2.1 AA compliance, and practical generative AI integration to
-                support adult learners and empower faculty.
+                Over a decade of instructional design work spanning course design and development,
+                faculty workshops, and accessible Canvas and DesignPlus templates. Grounded in
+                andragogy, backward design, WCAG 2.1 AA compliance, and practical generative AI
+                integration to support adult learners and empower faculty.
               </p>
             </div>
 

@@ -71,7 +71,7 @@ export default function AboutAndExperienceSection({
                   Building Courses in an AI-Enabled Environment
                 </h3>
                 <p className="text-sm leading-relaxed text-[#4B5563]">
-                  With over a decade of higher education experience in Canvas and DesignPlus
+                  With over a decade of instructional design experience across Canvas and DesignPlus
                   standardization, adult-learning course mapping, practical generative AI workflows,
                   and WCAG 2.1 AA accessibility, I partner with academic teams to build scalable,
                   learner-centered online and hybrid programs.
