@@ -1,18 +1,11 @@
 import { useEffect } from 'react';
-import { Download, X } from 'lucide-react';
+import { Download, ExternalLink, X } from 'lucide-react';
 import { CANDIDATE } from '../data/portfolioData';
 
 interface DocumentModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const RESUME_DOC = {
-  label: 'Resume (5 Pages)',
-  title: 'An Pfister Instructional Design Resume PDF',
-  url: CANDIDATE.resumePdf,
-  filename: 'An_Pfister_Instructional_Design_Resume.pdf',
-};
 
 export default function DocumentModal({ isOpen, onClose }: DocumentModalProps) {
   useEffect(() => {
@@ -35,25 +28,25 @@ export default function DocumentModal({ isOpen, onClose }: DocumentModalProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Document viewer: ${RESUME_DOC.title}`}
+      aria-label={`Resume: ${CANDIDATE.fullName}`}
       className="fixed inset-0 z-50 bg-[#111827]/80 backdrop-blur-xs flex items-center justify-center p-4 lg:p-8"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white border border-neutral-200 rounded-2xl w-full max-w-[1040px] h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div className="bg-white border border-neutral-200 rounded-2xl w-full max-w-[960px] h-[88vh] flex flex-col overflow-hidden shadow-2xl">
         {/* Modal Header */}
         <div className="px-5 py-4 border-b border-neutral-200 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-sm font-semibold text-[#111827]">{CANDIDATE.fullName}</p>
-            <p className="text-xs text-[#4B5563]">{RESUME_DOC.label}</p>
+            <p className="text-xs text-[#4B5563]">{CANDIDATE.title} · Resume</p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href={RESUME_DOC.url}
-              download={RESUME_DOC.filename}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#111827] bg-white border border-neutral-200 hover:border-neutral-300 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              href={CANDIDATE.resumePdfDownloadUrl}
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#1E3F66] hover:bg-[#152E4D] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Download PDF</span>
@@ -62,7 +55,7 @@ export default function DocumentModal({ isOpen, onClose }: DocumentModalProps) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close document viewer"
+              aria-label="Close resume viewer"
               className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white text-[#111827] hover:bg-neutral-100 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -70,27 +63,38 @@ export default function DocumentModal({ isOpen, onClose }: DocumentModalProps) {
           </div>
         </div>
 
-        {/* Embedded PDF Viewer */}
+        {/* Clean Toolbar-Free Google Docs Preview */}
         <div className="flex-1 bg-neutral-100 relative">
           <iframe
-            src={RESUME_DOC.url}
-            title={RESUME_DOC.title}
-            className="w-full h-full border-0"
+            src={CANDIDATE.resumePreviewUrl}
+            title={`${CANDIDATE.fullName} Resume`}
+            className="w-full h-full border-0 bg-white"
           />
         </div>
 
-        {/* Accessibility / Fallback Footer */}
-        <div className="px-5 py-3 border-t border-neutral-200 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5563]">
+        {/* Footer with Fallback Link & Direct PDF Export */}
+        <div className="px-5 py-3 border-t border-neutral-200 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-3 text-xs text-[#4B5563]">
           <span>
             {CANDIDATE.fullName} · {CANDIDATE.email} · {CANDIDATE.phone}
           </span>
-          <a
-            href={RESUME_DOC.url}
-            download={RESUME_DOC.filename}
-            className="font-medium text-[#1E3F66] hover:underline"
-          >
-            Having trouble previewing inline? Download PDF directly
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href={CANDIDATE.resumeViewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-[#4B5563] hover:text-[#1E3F66] transition-colors"
+            >
+              <span>Open in Google Docs</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+            <a
+              href={CANDIDATE.resumePdfDownloadUrl}
+              rel="noopener noreferrer"
+              className="font-medium text-[#1E3F66] hover:underline"
+            >
+              Download PDF directly
+            </a>
+          </div>
         </div>
       </div>
     </div>

@@ -84,7 +84,7 @@ export default function AboutAndExperienceSection({
                 className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#1E3F66] bg-[#EEF3F8] hover:bg-[#dfe9f3] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto cursor-pointer"
               >
                 <FileText className="w-4 h-4" aria-hidden="true" />
-                <span>Preview Full Resume (PDF)</span>
+                <span>View Full Resume</span>
               </button>
             </div>
 
@@ -293,7 +293,7 @@ export default function AboutAndExperienceSection({
                     onClick={onOpenResume}
                     className="w-full py-2.5 px-4 text-sm font-medium text-white bg-[#1E3F66] hover:bg-[#152E4D] rounded-lg transition-colors cursor-pointer"
                   >
-                    Open Full 5-Page Resume (PDF)
+                    Preview &amp; Download Resume (PDF)
                   </button>
                 </div>
               </div>

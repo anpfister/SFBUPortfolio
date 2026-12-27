@@ -43,32 +43,34 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111827]">
-      <Header onOpenResume={() => setIsResumeOpen(true)} />
+      <div className={isResumeOpen ? 'print:hidden flex flex-col flex-1' : 'flex flex-col flex-1'}>
+        <Header onOpenResume={() => setIsResumeOpen(true)} />
 
-      <main id="main-content" className="flex-1">
-        <HeroSection
-          onOpenResume={() => setIsResumeOpen(true)}
-          onOpenLightbox={(study) => setLightboxStudy(study)}
-        />
+        <main id="main-content" className="flex-1">
+          <HeroSection
+            onOpenResume={() => setIsResumeOpen(true)}
+            onOpenLightbox={(study) => setLightboxStudy(study)}
+          />
 
-        <WorkIndexSection
-          activeCaseStudyId={activeCaseStudyId}
-          onJumpToCaseStudy={handleJumpToCaseStudy}
-          onOpenLightbox={(study) => setLightboxStudy(study)}
-        />
+          <WorkIndexSection
+            activeCaseStudyId={activeCaseStudyId}
+            onJumpToCaseStudy={handleJumpToCaseStudy}
+            onOpenLightbox={(study) => setLightboxStudy(study)}
+          />
 
-        <CaseStudyShowcase
-          activeCaseStudyId={activeCaseStudyId}
-          onSelectCaseStudy={handleSelectCaseStudy}
-          onOpenLightbox={(study) => setLightboxStudy(study)}
-        />
+          <CaseStudyShowcase
+            activeCaseStudyId={activeCaseStudyId}
+            onSelectCaseStudy={handleSelectCaseStudy}
+            onOpenLightbox={(study) => setLightboxStudy(study)}
+          />
 
-        <AboutAndExperienceSection onOpenResume={() => setIsResumeOpen(true)} />
-      </main>
+          <AboutAndExperienceSection onOpenResume={() => setIsResumeOpen(true)} />
+        </main>
 
-      <Footer onOpenResume={() => setIsResumeOpen(true)} />
+        <Footer onOpenResume={() => setIsResumeOpen(true)} />
 
-      <ScrollNavigator />
+        <ScrollNavigator />
+      </div>
 
       <LightboxModal
         study={lightboxStudy}

@@ -93,7 +93,12 @@ export const CANDIDATE = {
   linkedin: 'https://www.linkedin.com/in/anpfister',
   linkedinLabel: 'linkedin.com/in/anpfister',
   location: 'Dewey, AZ (Remote)',
-  resumePdf: '/assets/aistudio/An_Pfister_Resume___SFBU_Instructional_Design_73624b36.pdf',
+  resumePreviewUrl:
+    'https://docs.google.com/document/d/1WrJ7cop0Ff_EI6xz5A1lbyeQ4UrqNuseeNBZRB7kHeQ/preview',
+  resumePdfDownloadUrl:
+    'https://docs.google.com/document/d/1WrJ7cop0Ff_EI6xz5A1lbyeQ4UrqNuseeNBZRB7kHeQ/export?format=pdf',
+  resumeViewUrl:
+    'https://docs.google.com/document/d/1WrJ7cop0Ff_EI6xz5A1lbyeQ4UrqNuseeNBZRB7kHeQ/view',
 };
 
 export const IMPACT_METRICS = [
@@ -964,17 +969,17 @@ export const EXPERIENCE: ExperienceItem[] = [
 export const ADJUNCT_TEACHING = [
   {
     institution: 'Yavapai College',
-    role: 'Adjunct Professor: ENG 101, 101A, 102',
+    role: 'Adjunct (ENG 101 & 102: English Composition I & II)',
     period: 'July 2019 - Present',
   },
   {
     institution: 'Northern Arizona University',
-    role: 'Adjunct Professor: ETC447, Technology Integration into the Classroom',
-    period: 'August 2022',
+    role: 'Adjunct (ETC447: Technology Integration into the Classroom)',
+    period: 'August - December 2022',
   },
   {
     institution: 'Prescott College',
-    role: 'Adjunct Professor: GRA53150, Fundamentals of Teaching & Learning Online',
+    role: 'Adjunct (GRA53150: Fundamentals of Teaching & Learning Online)',
     period: 'July 2020',
   },
 ];
@@ -1048,3 +1053,133 @@ export const PUBLICATIONS = [
     venue: 'OERizona Community Sessions',
   },
 ];
+
+export const RESUME_DATA = {
+  summary:
+    'Collaborative and detail-oriented Instructional Designer with over a decade of experience in course design and development, digital learning, and faculty support. Skilled in creating standardized program templates using DesignPlus, integrating generative AI tools into learning activities and assessments, and managing full-cycle course design and development across diverse academic disciplines, including a B.S. in Business and a reduced-credit B.A.S. in Business. Proficient in applying Quality Matters (QM) standards and incorporating them into processes, establishing federal accessibility compliance workflows, and partnering directly with subject matter experts (SMEs), program leaders, deans, and instructional designers.',
+  competencies: [
+    {
+      category: 'Instructional Design',
+      details:
+        'Backward design, curriculum alignment, building with and authoring Open Educational Resources (OER), project management',
+    },
+    {
+      category: 'LMS & Course Quality',
+      details:
+        'Build courses using DesignPlus and native Canvas, generative AI instructional integration, applying and integrating Quality Matters standards',
+    },
+    {
+      category: 'SME Collaboration & Coaching',
+      details:
+        'Train on ID-SME coaching, feedback loops in course development guides, Canvas builds with reviews and feedback, asynchronous/synchronous faculty training',
+    },
+    {
+      category: 'Accessibility & Regulatory Compliance',
+      details:
+        'Accessibility compliance workflows, Higher Learning Commission (HLC) accreditation alignment, use and train on digital accessibility tools (UDOIT, Canvas accessibility checker)',
+    },
+    {
+      category: 'Programmatic Design Leadership',
+      details: 'Large-scale academic program development, AI Task Force leadership',
+    },
+  ],
+  experience: [
+    {
+      role: 'Senior Instructional Designer',
+      organization: 'Yavapai College',
+      location: 'Prescott, AZ (Hybrid / Remote Operations)',
+      period: 'September 2022 - Present',
+      bullets: [
+        {
+          lead: 'Academic Program Design & Quality Management',
+          detail:
+            'Managed the end-to-end design and development of new academic degree programs, including B.S. Computer Science, B.S. Nursing, reduced-credit baccalaureate pathways for B.A.S. Business, B.Design in Visual Design, B.A.S. Public Safety Administration, and the Prison Education Program (P.E.P.), ensuring program consistency and alignment with institutional quality standards.',
+        },
+        {
+          lead: 'DesignPlus Template',
+          detail:
+            'Built and deployed Canvas course primary templates using DesignPlus across newly launched academic programs, accelerating course build timelines and standardizing navigation for students.',
+        },
+        {
+          lead: 'AI Task Force Leadership & Faculty Training',
+          detail:
+            'Serve on the institutional AI Task Force, shaping college-wide policy and andragogical guidelines for generative AI integration. Designed and conducted institution-wide professional development workshops on AI-driven course mapping, custom bot development, and AI writing strategies.',
+        },
+        {
+          lead: 'Integrated QM Course Development',
+          detail:
+            'Designed and managed an integrative QM course development process. Partnered closely with SMEs and trained other Instructional Designers to do so as part of the course design and development process, establishing comprehensive course maps and development guides while maintaining continuous ID-SME coaching through Canvas builds to ensure alignment.',
+        },
+        {
+          lead: 'Federal Accessibility',
+          detail:
+            'Integrated Federal Final Rule on accessibility into the course design and development process by either building accessible content for SMEs and faculty, or reviewing courses and training faculty how to fix accessibility issues.',
+        },
+        {
+          lead: 'OER Innovations',
+          detail:
+            'Managed the design and release of 45+ Open Educational Resources (OER) courses with 16+ SMEs.',
+        },
+      ],
+    },
+    {
+      role: 'Instructional Designer & Quality Matters Coordinator',
+      organization: 'Yavapai College',
+      location: 'Prescott, AZ (Hybrid / Remote Operations)',
+      period: 'November 2020 - September 2022',
+      bullets: [
+        {
+          lead: 'Bachelor’s Degree Development',
+          detail:
+            'Built and implemented the instructional design and course development process for a new bachelor’s degree program, demonstrating strategic leadership in course design frameworks that resulted in promotion to Senior Instructional Designer.',
+        },
+        {
+          lead: 'Quality Matters Peer Review Oversight',
+          detail:
+            'Managed departmental evaluations for 65+ online courses to ensure alignment with QM essential standards.',
+        },
+        {
+          lead: 'Faculty Professional Development',
+          detail:
+            'Facilitated QM workshops ("Improving Your Online Course") for over 40 faculty members and built continuous learning programs including podcasts, book clubs, and asynchronous training modules.',
+        },
+        {
+          lead: 'Canvas LMS Support & Course Evaluation',
+          detail:
+            'Evaluated and enhanced online course delivery based on learning science, institutional policies, and accessible design principles.',
+        },
+      ],
+    },
+    {
+      role: 'Instructional Designer',
+      organization: 'Prescott College',
+      location: 'Prescott, AZ',
+      period: 'October 2019 - November 2020',
+      bullets: [
+        {
+          lead: 'Graduate Program Conversion',
+          detail:
+            'Managed the strategic conversion of 31 graduate-level programs from 16-week face-to-face formats to 8-week online/hybrid models in Moodle, collaborating directly with 15 SMEs.',
+        },
+        {
+          lead: 'Course Design Standards',
+          detail:
+            'Authored institutional online course design standards and delivered campus-wide professional development workshops.',
+        },
+      ],
+    },
+    {
+      role: 'Instructional Design Assistant',
+      organization: 'Williamsburg Academy',
+      location: 'Online',
+      period: 'May 2015 - December 2016',
+      bullets: [
+        {
+          lead: 'Canvas Master Shell Support',
+          detail:
+            'Redesigned course shell templates and supported curriculum leadership in building master course shells in Canvas LMS.',
+        },
+      ],
+    },
+  ],
+};

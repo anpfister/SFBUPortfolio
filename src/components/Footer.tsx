@@ -89,12 +89,12 @@ export default function Footer({ onOpenResume }: FooterProps) {
                 Preview Resume
               </button>
               <a
-                href={CANDIDATE.resumePdf}
-                download="An_Pfister_Instructional_Design_Resume.pdf"
+                href={CANDIDATE.resumePdfDownloadUrl}
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-medium text-[#4B5563] hover:text-[#111827]"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Download Resume</span>
+                <span>Download PDF</span>
               </a>
             </div>
           </div>
