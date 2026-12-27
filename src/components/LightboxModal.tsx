@@ -1,36 +1,35 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react';
-import { COURSE_WORK_SAMPLES } from '../data/portfolioData';
-import type { CourseWorkSample } from '../data/portfolioData';
+import { CASE_STUDIES } from '../data/portfolioData';
+import type { CaseStudy } from '../data/portfolioData';
 
 interface LightboxModalProps {
-  sample: CourseWorkSample | null;
+  study: CaseStudy | null;
   onClose: () => void;
-  onSelectSample: (sample: CourseWorkSample) => void;
+  onSelectStudy: (study: CaseStudy) => void;
 }
 
-export default function LightboxModal({ sample, onClose, onSelectSample }: LightboxModalProps) {
+export default function LightboxModal({ study, onClose, onSelectStudy }: LightboxModalProps) {
   const [zoomed, setZoomed] = useState(false);
 
-  const currentIdx = sample ? COURSE_WORK_SAMPLES.findIndex((s) => s.id === sample.id) : -1;
+  const currentIdx = study ? CASE_STUDIES.findIndex((s) => s.id === study.id) : -1;
 
   useEffect(() => {
     setZoomed(false);
-  }, [sample?.id]);
+  }, [study?.id]);
 
   useEffect(() => {
-    if (!sample) return;
+    if (!study) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
       } else if (e.key === 'ArrowRight') {
-        const nextIdx = (currentIdx + 1) % COURSE_WORK_SAMPLES.length;
-        onSelectSample(COURSE_WORK_SAMPLES[nextIdx]);
+        const nextIdx = (currentIdx + 1) % CASE_STUDIES.length;
+        onSelectStudy(CASE_STUDIES[nextIdx]);
       } else if (e.key === 'ArrowLeft') {
-        const prevIdx =
-          (currentIdx - 1 + COURSE_WORK_SAMPLES.length) % COURSE_WORK_SAMPLES.length;
-        onSelectSample(COURSE_WORK_SAMPLES[prevIdx]);
+        const prevIdx = (currentIdx - 1 + CASE_STUDIES.length) % CASE_STUDIES.length;
+        onSelectStudy(CASE_STUDIES[prevIdx]);
       }
     };
 
@@ -40,34 +39,34 @@ export default function LightboxModal({ sample, onClose, onSelectSample }: Light
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [sample, currentIdx, onClose, onSelectSample]);
+  }, [study, currentIdx, onClose, onSelectStudy]);
 
-  if (!sample) return null;
+  if (!study) return null;
 
   const goPrev = () => {
-    const prevIdx = (currentIdx - 1 + COURSE_WORK_SAMPLES.length) % COURSE_WORK_SAMPLES.length;
-    onSelectSample(COURSE_WORK_SAMPLES[prevIdx]);
+    const prevIdx = (currentIdx - 1 + CASE_STUDIES.length) % CASE_STUDIES.length;
+    onSelectStudy(CASE_STUDIES[prevIdx]);
   };
 
   const goNext = () => {
-    const nextIdx = (currentIdx + 1) % COURSE_WORK_SAMPLES.length;
-    onSelectSample(COURSE_WORK_SAMPLES[nextIdx]);
+    const nextIdx = (currentIdx + 1) % CASE_STUDIES.length;
+    onSelectStudy(CASE_STUDIES[nextIdx]);
   };
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Fullscreen artifact preview: ${sample.title}`}
-      className="fixed inset-0 z-50 bg-[#14181F]/92 backdrop-blur-sm flex flex-col"
+      aria-label={`Fullscreen artifact preview: ${study.title}`}
+      className="fixed inset-0 z-50 bg-[#111827]/92 backdrop-blur-sm flex flex-col"
     >
       {/* Top Lightbox Bar */}
       <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4 text-white">
         <div className="min-w-0">
           <p className="text-xs text-white/70 truncate">
-            {sample.index} of 0{COURSE_WORK_SAMPLES.length} · {sample.platform} · {sample.focusArea}
+            {study.index} of 0{CASE_STUDIES.length} · {study.deliverableType} · {study.sector}
           </p>
-          <h3 className="font-serif text-lg font-medium truncate">{sample.title}</h3>
+          <h3 className="font-serif text-lg font-medium truncate">{study.title}</h3>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -111,7 +110,7 @@ export default function LightboxModal({ sample, onClose, onSelectSample }: Light
             type="button"
             onClick={onClose}
             aria-label="Close fullscreen viewer"
-            className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-white text-[#14181F] hover:bg-neutral-200 transition-colors cursor-pointer ml-1"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-white text-[#111827] hover:bg-neutral-200 transition-colors cursor-pointer ml-1"
           >
             <X className="w-5 h-5" />
           </button>
@@ -131,8 +130,8 @@ export default function LightboxModal({ sample, onClose, onSelectSample }: Light
           }`}
         >
           <img
-            src={sample.imagePath}
-            alt={sample.imageAlt}
+            src={study.imagePath}
+            alt={study.imageAlt}
             referrerPolicy="no-referrer"
             className="w-full h-auto block"
           />
@@ -141,8 +140,10 @@ export default function LightboxModal({ sample, onClose, onSelectSample }: Light
 
       {/* Bottom Caption Bar */}
       <div className="px-6 py-3 border-t border-white/10 text-xs text-white/75 flex flex-wrap items-center justify-between gap-2">
-        <p className="max-w-3xl">{sample.summary}</p>
-        <p className="font-mono text-[11px] text-white/60">Use Arrow keys to navigate · Esc to close</p>
+        <p className="max-w-3xl">{study.executiveSummary}</p>
+        <p className="font-mono text-[11px] text-white/60">
+          Use Arrow keys to navigate · Esc to close
+        </p>
       </div>
     </div>
   );

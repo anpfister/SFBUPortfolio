@@ -1,50 +1,84 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
-import CourseDesignShowcase from './components/CourseDesignShowcase';
-import AssessmentDesignSection from './components/AssessmentDesignSection';
-import SfbuAlignmentAndExperience from './components/SfbuAlignmentAndExperience';
+import WorkIndexSection from './components/WorkIndexSection';
+import CaseStudyShowcase from './components/CaseStudyShowcase';
+import AboutAndExperienceSection from './components/AboutAndExperienceSection';
 import Footer from './components/Footer';
 import LightboxModal from './components/LightboxModal';
 import DocumentModal from './components/DocumentModal';
 import ScrollNavigator from './components/ScrollNavigator';
-import type { CourseWorkSample, DocumentTabId } from './data/portfolioData';
+import { CASE_STUDIES } from './data/portfolioData';
+import type { CaseStudy } from './data/portfolioData';
 
 export default function App() {
-  const [lightboxSample, setLightboxSample] = useState<CourseWorkSample | null>(null);
-  const [documentTab, setDocumentTab] = useState<DocumentTabId | null>(null);
+  const [activeCaseStudyId, setActiveCaseStudyId] = useState<CaseStudy['id']>('course-page-design');
+  const [lightboxStudy, setLightboxStudy] = useState<CaseStudy | null>(null);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+
+  // Support direct hash links to individual case studies (e.g. #course-page-design)
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace('#', '');
+      const matched = CASE_STUDIES.find((s) => s.id === hash);
+      if (matched) {
+        setActiveCaseStudyId(matched.id);
+      }
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  const handleJumpToCaseStudy = (id: CaseStudy['id']) => {
+    setActiveCaseStudyId(id);
+    window.history.replaceState(null, '', `#${id}`);
+    document.getElementById('case-studies')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleSelectCaseStudy = (id: CaseStudy['id']) => {
+    setActiveCaseStudyId(id);
+    window.history.replaceState(null, '', `#${id}`);
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111827]">
-      <Header onOpenDocuments={(tab) => setDocumentTab(tab)} />
+      <Header onOpenResume={() => setIsResumeOpen(true)} />
 
       <main id="main-content" className="flex-1">
         <HeroSection
-          onOpenDocuments={(tab) => setDocumentTab(tab)}
-          onOpenLightbox={(sample) => setLightboxSample(sample)}
+          onOpenResume={() => setIsResumeOpen(true)}
+          onOpenLightbox={(study) => setLightboxStudy(study)}
         />
 
-        <CourseDesignShowcase onOpenLightbox={(sample) => setLightboxSample(sample)} />
+        <WorkIndexSection
+          activeCaseStudyId={activeCaseStudyId}
+          onJumpToCaseStudy={handleJumpToCaseStudy}
+          onOpenLightbox={(study) => setLightboxStudy(study)}
+        />
 
-        <AssessmentDesignSection />
+        <CaseStudyShowcase
+          activeCaseStudyId={activeCaseStudyId}
+          onSelectCaseStudy={handleSelectCaseStudy}
+          onOpenLightbox={(study) => setLightboxStudy(study)}
+        />
 
-        <SfbuAlignmentAndExperience onOpenDocuments={(tab) => setDocumentTab(tab)} />
+        <AboutAndExperienceSection onOpenResume={() => setIsResumeOpen(true)} />
       </main>
 
-      <Footer onOpenDocuments={(tab) => setDocumentTab(tab)} />
+      <Footer onOpenResume={() => setIsResumeOpen(true)} />
 
       <ScrollNavigator />
 
       <LightboxModal
-        sample={lightboxSample}
-        onClose={() => setLightboxSample(null)}
-        onSelectSample={(sample) => setLightboxSample(sample)}
+        study={lightboxStudy}
+        onClose={() => setLightboxStudy(null)}
+        onSelectStudy={(study) => setLightboxStudy(study)}
       />
 
       <DocumentModal
-        openTab={documentTab}
-        onChangeTab={(tab) => setDocumentTab(tab)}
-        onClose={() => setDocumentTab(null)}
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
       />
     </div>
   );

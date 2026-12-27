@@ -1,35 +1,22 @@
 import { useEffect } from 'react';
 import { Download, X } from 'lucide-react';
 import { CANDIDATE } from '../data/portfolioData';
-import type { DocumentTabId } from '../data/portfolioData';
 
 interface DocumentModalProps {
-  openTab: DocumentTabId | null;
-  onChangeTab: (tab: DocumentTabId) => void;
+  isOpen: boolean;
   onClose: () => void;
 }
 
-const DOC_CONFIG: Record<
-  DocumentTabId,
-  { label: string; title: string; url: string; filename: string }
-> = {
-  resume: {
-    label: 'Resume (5 Pages)',
-    title: 'An Pfister Resume PDF',
-    url: CANDIDATE.resumePdf,
-    filename: 'An_Pfister_Resume_SFBU_Instructional_Design.pdf',
-  },
-  'cover-letter': {
-    label: 'SFBU Cover Letter',
-    title: 'An Pfister Cover Letter for SFBU PDF',
-    url: CANDIDATE.coverLetterPdf,
-    filename: 'An_Pfister_Cover_Letter_SFBU_Instructional_Designer.pdf',
-  },
+const RESUME_DOC = {
+  label: 'Resume (5 Pages)',
+  title: 'An Pfister Instructional Design Resume PDF',
+  url: CANDIDATE.resumePdf,
+  filename: 'An_Pfister_Instructional_Design_Resume.pdf',
 };
 
-export default function DocumentModal({ openTab, onChangeTab, onClose }: DocumentModalProps) {
+export default function DocumentModal({ isOpen, onClose }: DocumentModalProps) {
   useEffect(() => {
-    if (!openTab) return;
+    if (!isOpen) return;
 
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -40,17 +27,15 @@ export default function DocumentModal({ openTab, onChangeTab, onClose }: Documen
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKey);
     };
-  }, [openTab, onClose]);
+  }, [isOpen, onClose]);
 
-  if (!openTab) return null;
-
-  const activeDoc = DOC_CONFIG[openTab];
+  if (!isOpen) return null;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Document viewer: ${activeDoc.title}`}
+      aria-label={`Document viewer: ${RESUME_DOC.title}`}
       className="fixed inset-0 z-50 bg-[#111827]/80 backdrop-blur-xs flex items-center justify-center p-4 lg:p-8"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -59,36 +44,15 @@ export default function DocumentModal({ openTab, onChangeTab, onClose }: Documen
       <div className="bg-white border border-neutral-200 rounded-2xl w-full max-w-[1040px] h-[88vh] flex flex-col overflow-hidden shadow-2xl">
         {/* Modal Header */}
         <div className="px-5 py-4 border-b border-neutral-200 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-4">
-          <div
-            role="tablist"
-            aria-label="Portfolio documents"
-            className="flex flex-wrap items-center gap-2"
-          >
-            {(Object.keys(DOC_CONFIG) as DocumentTabId[]).map((tabKey) => {
-              const isSelected = openTab === tabKey;
-              return (
-                <button
-                  key={tabKey}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => onChangeTab(tabKey)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#1E3F66] text-white'
-                      : 'bg-white border border-neutral-200 text-[#4B5563] hover:text-[#111827]'
-                  }`}
-                >
-                  {DOC_CONFIG[tabKey].label}
-                </button>
-              );
-            })}
+          <div>
+            <p className="text-sm font-semibold text-[#111827]">{CANDIDATE.fullName}</p>
+            <p className="text-xs text-[#4B5563]">{RESUME_DOC.label}</p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href={activeDoc.url}
-              download={activeDoc.filename}
+              href={RESUME_DOC.url}
+              download={RESUME_DOC.filename}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#111827] bg-white border border-neutral-200 hover:border-neutral-300 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -109,9 +73,8 @@ export default function DocumentModal({ openTab, onChangeTab, onClose }: Documen
         {/* Embedded PDF Viewer */}
         <div className="flex-1 bg-neutral-100 relative">
           <iframe
-            key={activeDoc.url}
-            src={activeDoc.url}
-            title={activeDoc.title}
+            src={RESUME_DOC.url}
+            title={RESUME_DOC.title}
             className="w-full h-full border-0"
           />
         </div>
@@ -122,8 +85,8 @@ export default function DocumentModal({ openTab, onChangeTab, onClose }: Documen
             {CANDIDATE.fullName} · {CANDIDATE.email} · {CANDIDATE.phone}
           </span>
           <a
-            href={activeDoc.url}
-            download={activeDoc.filename}
+            href={RESUME_DOC.url}
+            download={RESUME_DOC.filename}
             className="font-medium text-[#1E3F66] hover:underline"
           >
             Having trouble previewing inline? Download PDF directly

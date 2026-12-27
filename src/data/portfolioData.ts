@@ -4,22 +4,38 @@ export interface DesignAnnotation {
   x: number;
   y: number;
   title: string;
-  standard: string;
+  principle: string;
   rationale: string;
 }
 
-export interface CourseWorkSample {
-  id: string;
+export interface CaseStudy {
+  id: 'course-page-design' | 'course-map-architecture' | 'assessment-design';
   index: string;
   shortTitle: string;
+  deliverableType: string;
   title: string;
-  courseContext: string;
-  platform: string;
-  focusArea: string;
+  sector: string;
+  role: string;
+  executiveSummary: string;
+  methodologySummary: string;
   imagePath: string;
   imageAlt: string;
-  summary: string;
-  outcomesImpact: string;
+  imageCaption: string;
+  // Standardized 8-Field Case Study Schema
+  problemNeed: string;
+  targetAudience: string;
+  frameworks: string[];
+  tools: string[];
+  processSteps: {
+    step: string;
+    heading: string;
+    detail: string;
+  }[];
+  deliverablesSummary: string;
+  evaluationOutcomes: {
+    metricOrMethod: string;
+    detail: string;
+  }[];
   annotations: DesignAnnotation[];
 }
 
@@ -67,22 +83,17 @@ export interface ExperienceItem {
   }[];
 }
 
-export type DocumentTabId = 'resume' | 'cover-letter';
-
 export const CANDIDATE = {
   name: 'An Pfister',
   credentials: 'M.Ed., J.D.',
   fullName: 'An Pfister, M.Ed., J.D.',
   title: 'Senior Instructional Designer',
-  targetRole: 'Instructional Designer Candidate',
-  targetInstitution: 'San Francisco Bay University',
   email: 'Pfister.An@gmail.com',
   phone: '(602) 908-0206',
   linkedin: 'https://www.linkedin.com/in/anpfister',
   linkedinLabel: 'linkedin.com/in/anpfister',
   location: 'Dewey, AZ (Remote)',
   resumePdf: '/assets/aistudio/An_Pfister_Resume___SFBU_Instructional_Design_73624b36.pdf',
-  coverLetterPdf: '/assets/aistudio/An_Pfister_Cover_Letter_SFBU_Instructional_Designer_d05139b4.pdf',
 };
 
 export const IMPACT_METRICS = [
@@ -108,22 +119,77 @@ export const IMPACT_METRICS = [
   },
 ];
 
-export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
+export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: 'home-page',
+    id: 'course-page-design',
     index: '01',
-    shortTitle: 'Course Home Page',
-    title: 'Course Mapping 101: Standardized Canvas Home Page',
-    courseContext: 'Faculty Development Workshop · 16-Week to 8-Week Conversion',
-    platform: 'Canvas LMS · Cidi Labs DesignPlus',
-    focusArea: 'Information Architecture, Orientation & WCAG 2.1 AA',
+    shortTitle: 'Course Page Design',
+    deliverableType: 'LMS Course Build · Visual Layout',
+    title: 'Course Mapping 101: Standardized Canvas & DesignPlus Home Page',
+    sector: 'Higher Education · Faculty Professional Development',
+    role: 'Lead Instructional Designer & Subject Matter Expert',
+    executiveSummary:
+      'Designed a reusable, WCAG 2.1 AA compliant Canvas home page template in DesignPlus that orients busy faculty within seconds and eliminates navigation guesswork in an asynchronous self-paced workshop.',
+    methodologySummary: 'Canvas & DesignPlus · Andragogy · WCAG 2.1 AA · Visual Hierarchy',
     imagePath: '/assets/aistudio/2026-12-26_14-47-21_d5749fdf.png',
     imageAlt:
-      'Canvas LMS course home page for Course Mapping 101 built with DesignPlus, featuring an institutional header banner, vintage road map photograph, course format overview, accessible support hours table, and clear Start Modules cue.',
-    summary:
-      'Built as a reusable Canvas primary template using DesignPlus, this landing page creates immediate clarity for adult faculty learners. Each section reduces navigation friction by pairing a route-mapping visual metaphor with explicit time commitments, semantic accessibility markup, and one clear starting action.',
-    outcomesImpact:
-      'Adopted as a standardized blueprint across faculty training and new baccalaureate programs to accelerate build timelines and keep navigation consistent for learners.',
+      'Canvas LMS course home page for Course Mapping 101 built with DesignPlus, featuring an institutional header banner, road map photograph, course format overview, accessible support hours table, and clear Start Modules cue.',
+    imageCaption: 'Canvas LMS Home Page built with DesignPlus (institutional contact info redacted)',
+    problemNeed:
+      'Faculty transitioning courses from 16-week face-to-face schedules into accelerated 8-week online formats often lacked consistent course orientation pages. Inconsistent layouts created immediate navigation friction for both instructors and adult learners, increasing support requests during Week 1.',
+    targetAudience:
+      'Full-time and adjunct college faculty with varied Canvas experience, balancing teaching loads and needing a 2-to-3-hour self-paced, unfacilitated online workshop accessible across desktop and assistive technologies.',
+    frameworks: [
+      'Knowles’ Andragogy (respecting adult schedules and upfront clarity)',
+      'Universal Design for Learning (UDL) and cognitive load reduction',
+      'Federal Final Rule digital accessibility (WCAG 2.1 AA)',
+      'Standardized institutional template architecture',
+    ],
+    tools: [
+      'Canvas LMS',
+      'Cidi Labs DesignPlus',
+      'UDOIT Accessibility Checker',
+      'Canvas Accessibility Checker',
+    ],
+    processSteps: [
+      {
+        step: '01',
+        heading: 'Define Orientation Essentials First',
+        detail:
+          'Audited recurring Week 1 learner questions to ensure modality, time commitment (2-3 hours), support contacts, and the exact first click appear above the fold without unnecessary clutter.',
+      },
+      {
+        step: '02',
+        heading: 'Build Reusable DesignPlus Layout Blocks',
+        detail:
+          'Constructed a clean visual hierarchy using a high-contrast institutional header, an intentional road-map visual metaphor reinforcing the course topic, and restrained typography that faculty can replicate in their own courses.',
+      },
+      {
+        step: '03',
+        heading: 'Verify Semantic Accessibility Before Release',
+        detail:
+          'Structured multi-campus office hours in a semantic HTML table with proper headers, verified heading order and color contrast, and cleared all UDOIT and Canvas Accessibility Checker flags.',
+      },
+    ],
+    deliverablesSummary:
+      'Interactive annotated inspection of the live Course Mapping 101 Canvas home page showing four intentional orientation and accessibility decisions.',
+    evaluationOutcomes: [
+      {
+        metricOrMethod: 'Template Scalability',
+        detail:
+          'Served as a standardized Canvas primary template model deployed across institutional workshops and six newly launched baccalaureate and reduced-credit degree pathways.',
+      },
+      {
+        metricOrMethod: 'Accessibility Compliance',
+        detail:
+          'Verified against WCAG 2.1 AA standards using UDOIT and the Canvas Accessibility Checker with zero semantic table or contrast errors.',
+      },
+      {
+        metricOrMethod: 'Learner Clarity',
+        detail:
+          'Pre- and End-of-Course Survey feedback confirmed clear navigation expectations and faster onboarding for self-paced faculty participants.',
+      },
+    ],
     annotations: [
       {
         id: 'hp-1',
@@ -131,9 +197,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 18,
         y: 14,
         title: 'Consistent DesignPlus Brand Header',
-        standard: 'Visual Hierarchy',
+        principle: 'Visual Hierarchy',
         rationale:
-          'A high-contrast institutional banner establishes clear page hierarchy and meets WCAG 2.1 AA contrast ratios without decorative clutter.',
+          'A high-contrast banner anchors institutional identity and establishes clear page structure while meeting WCAG 2.1 AA contrast ratios without decorative clutter.',
       },
       {
         id: 'hp-2',
@@ -141,9 +207,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 34,
         y: 55,
         title: 'Upfront Modality & Time Transparency',
-        standard: 'Adult Learner Clarity',
+        principle: 'Adult Learner Clarity',
         rationale:
-          'Stating "Online, asynchronous, unfacilitated, self-paced" and "Estimated Time: 2-3 hours" respects adult learners’ schedules and sets realistic expectations immediately.',
+          'Stating "Online, asynchronous, unfacilitated, self-paced" and "Estimated Time: 2-3 hours" respects adult learners’ schedules and sets realistic expectations right away.',
       },
       {
         id: 'hp-3',
@@ -151,9 +217,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 26,
         y: 80,
         title: 'Semantic Accessible Support Table',
-        standard: 'WCAG 2.1 AA · Learner Support',
+        principle: 'WCAG 2.1 AA · Support Access',
         rationale:
-          'Contact channels and multi-campus hours are organized in a clean, screen-reader-friendly HTML table with proper headers, passing UDOIT and Canvas Accessibility Checker reviews.',
+          'Contact channels and multi-campus hours are structured in a screen-reader-friendly table with proper headers, passing UDOIT and Canvas Accessibility Checker checks.',
       },
       {
         id: 'hp-4',
@@ -161,27 +227,82 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 24,
         y: 95,
         title: 'Unambiguous Next-Step Cue',
-        standard: 'Orientation & Wayfinding',
+        principle: 'Orientation & Wayfinding',
         rationale:
-          'One clear instruction ("Select Modules from the course navigation to start") removes first-click hesitation and guides learners straight into orientation.',
+          'One clear action line ("Select Modules from the course navigation to start") removes first-click hesitation and guides learners straight into the course sequence.',
       },
     ],
   },
   {
-    id: 'module-architecture',
+    id: 'course-map-architecture',
     index: '02',
-    shortTitle: 'Module Scaffolding',
-    title: 'Module Architecture, Prerequisite Gating & Digital Badges',
-    courseContext: 'Self-Paced Asynchronous Architecture · Canvas Modules',
-    platform: 'Canvas LMS · Parchment Digital Badges',
-    focusArea: 'Sequencing, Diagnostic Entry & Mastery Flow',
+    shortTitle: 'Course Map & Scaffolding',
+    deliverableType: 'Course Blueprint · Module Architecture',
+    title: 'Three-Module Backward-Design Architecture & Prerequisite Flow',
+    sector: 'Higher Education · Curriculum Alignment & Microcredentials',
+    role: 'Lead Instructional Designer & Subject Matter Expert',
+    executiveSummary:
+      'Architected an aligned three-module course blueprint and Canvas prerequisite sequence connecting Course Learning Outcomes, measurable Module Learning Objectives, practical tools (including a custom Course Map Coach AI bot), and a stackable Parchment digital badge.',
+    methodologySummary: 'Backward Design · Bloom’s Taxonomy · AI Course Coach · Microcredentials',
     imagePath: '/assets/aistudio/2026-12-26_14-48-51_6de85325.png',
     imageAlt:
       'Canvas Modules structure showing Welcome Start Here with Complete All Items requirement, Parchment Digital Badges guide, Pre-Course Survey, and prerequisite-locked Modules 1 through 3 with ungraded Knowledge Checks.',
-    summary:
-      'Instead of presenting an unstructured list of files, this module layout sequences adult learning with intentional Canvas completion rules. Learners review Tools for Success (including a custom Course Map Coach AI bot), complete a Pre-Course Survey, and progress through three aligned modules toward a 20-question Final Assessment.',
-    outcomesImpact:
-      'Establishes a repeatable modular rhythm where naming conventions, sub-headers, ungraded practice checks, and digital badge criteria stay predictable from start to finish.',
+    imageCaption: 'Canvas Modules sequence with prerequisite gating and microcredential pathway',
+    problemNeed:
+      'When faculty redesign 16-week courses into 8-week online models, starting with slide decks or textbook chapters leads to content overload and disconnected assignments. Faculty needed a clear, repeatable blueprint showing how outcomes drive assessments and learning activities.',
+    targetAudience:
+      'Higher education instructors and Subject Matter Experts building new courses or converting existing courses to accelerated online formats, who benefit from seeing backward design modeled in the very course they are taking.',
+    frameworks: [
+      'Wiggins & McTighe Backward Design (Stages 1, 2, and 3)',
+      'Revised Bloom’s Taxonomy (Anderson & Krathwohl) for measurable MLOs',
+      'Competency-based stackable microcredentialing',
+      'Cognitive wayfinding through consistent module naming and gating',
+    ],
+    tools: [
+      'Canvas Modules & Prerequisite Rules',
+      'Parchment Digital Badges',
+      'Course Map Coach (Custom Generative AI Bot)',
+      'Institutional Course Map Template (.docx)',
+    ],
+    processSteps: [
+      {
+        step: '01',
+        heading: 'Anchor Every Element to Two Core CLOs',
+        detail:
+          'Defined two measurable Course Learning Outcomes upfront, then decomposed them into nine observable Module Learning Objectives across Modules 1 and 2 before writing any readings.',
+      },
+      {
+        step: '02',
+        heading: 'Design an Intentional Orientation Gate',
+        detail:
+          'Required "Complete All Items" in Welcome! Start Here so learners access Tools for Success (Course Map Template, Taxonomies of Learning, and the Course Map Coach AI bot), review digital badge criteria, and submit the Pre-Course Survey before Module 1 unlocks.',
+      },
+      {
+        step: '03',
+        heading: 'Standardize Modular Naming & Progression',
+        detail:
+          'Applied consistent pipe-delimited titles ("Module 1 | Why Map a Course?"), clean text headers separating Instructional Materials from Knowledge Checks, and sequential prerequisites culminating in Module 3 wrap-up.',
+      },
+    ],
+    deliverablesSummary:
+      'Interactive annotated Canvas module layout paired with the complete three-module alignment blueprint showing every CLO, MLO, assessment, reading, and learning activity.',
+    evaluationOutcomes: [
+      {
+        metricOrMethod: 'End-to-End Curriculum Alignment',
+        detail:
+          '100% of instructional readings, worked examples, Quick Checks, and Final Assessment items trace directly to CLO 1 or CLO 2 with zero extraneous busywork.',
+      },
+      {
+        metricOrMethod: 'Faculty Tool Adoption',
+        detail:
+          'Integrated the custom Course Map Coach AI bot and downloadable Course Map Template directly into orientation so faculty immediately apply concepts to their own courses.',
+      },
+      {
+        metricOrMethod: 'Verifiable Skill Recognition',
+        detail:
+          'Connected course completion to a shareable Parchment Digital Badge, allowing faculty to document course-mapping competency on profiles and portfolios.',
+      },
+    ],
     annotations: [
       {
         id: 'ma-1',
@@ -189,9 +310,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 89,
         y: 5,
         title: 'Orientation Completion Gate',
-        standard: 'Guided Sequencing',
+        principle: 'Guided Sequencing',
         rationale:
-          'Requiring "Complete All Items" in Welcome! Start Here ensures learners inspect the course map template, Course Map Coach bot, badge criteria, and diagnostic survey before Module 1 unlocks.',
+          'Requiring "Complete All Items" in Welcome! Start Here ensures learners inspect the Course Map Template, Course Map Coach bot, badge criteria, and baseline survey before Module 1 opens.',
       },
       {
         id: 'ma-2',
@@ -199,9 +320,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 26,
         y: 24,
         title: 'Parchment Digital Badge Guidance',
-        standard: 'Andragogy · Visible Outcomes',
+        principle: 'Andragogy · Visible Outcomes',
         rationale:
-          'Explaining the 85% badge criteria and stackable microcredential value upfront connects course completion to shareable professional recognition.',
+          'Explaining the 85% badge criteria and stackable microcredential value upfront connects module effort to tangible professional recognition.',
       },
       {
         id: 'ma-3',
@@ -209,9 +330,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 17,
         y: 31,
         title: 'Pre-Course Diagnostic Survey',
-        standard: 'Assessment Design · Baseline',
+        principle: 'Assessment Baseline',
         rationale:
-          'Captures entering confidence with course planning and alignment (ungraded) so instructional designers can evaluate growth alongside the End-of-Course Survey.',
+          'Captures entering familiarity and confidence with course planning (ungraded) so designers can measure growth against the End-of-Course Survey.',
       },
       {
         id: 'ma-4',
@@ -219,9 +340,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 86,
         y: 46,
         title: 'Prerequisite Unlocking & Clean Naming',
-        standard: 'Cognitive Wayfinding',
+        principle: 'Cognitive Wayfinding',
         rationale:
-          'Consistent pipe-delimited module titles ("Module 1 | Why Map a Course?") and Canvas prerequisites keep learners oriented across all three modules.',
+          'Consistent module titles ("Module 1 | Why Map a Course?") and Canvas prerequisites prevent learners from skipping foundational alignment concepts.',
       },
       {
         id: 'ma-5',
@@ -229,27 +350,82 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 18,
         y: 67,
         title: 'Low-Stakes Formative Knowledge Checks',
-        standard: 'Formative Practice Bank',
+        principle: 'Formative Practice Bank',
         rationale:
-          'Each module separates its ungraded Knowledge Check (0 pts) under a clean text header; items from these practice checks directly populate the 20-question Final Assessment.',
+          'Separating each ungraded Knowledge Check (0 pts) under a clean text header lowers anxiety while building the exact question pool used in the Final Assessment.',
       },
     ],
   },
   {
-    id: 'module-overview',
+    id: 'assessment-design',
     index: '03',
-    shortTitle: 'Module Overview & Tabs',
-    title: 'Module 1 Overview: Tabbed Content & Backward Alignment',
-    courseContext: 'Module 1 | Why Map a Course? · Instructional Page',
-    platform: 'Canvas LMS · DesignPlus Tabs & Progress Bar',
-    focusArea: 'Chunking, CLO-MLO Mapping & Adult Learner Autonomy',
+    shortTitle: 'Assessment Design',
+    deliverableType: 'Assessment System · Tabbed Module UX',
+    title: 'Andragogical Assessment Architecture & Chunked Module Overview',
+    sector: 'Higher Education · Formative & Summative Assessment',
+    role: 'Lead Instructional Designer & Assessment Architect',
+    executiveSummary:
+      'Combined DesignPlus tabbed micro-chunking with a four-stage assessment strategy: ungraded baseline diagnostics, immediate-feedback Quick Checks, an adult-learner test-out loop, and an 85%-mastery Final Assessment.',
+    methodologySummary: 'Formative Feedback · Knowles’ Andragogy · Mayer’s Segmenting · UDL',
     imagePath: '/assets/aistudio/2026-12-26_14-49-40_2d9f005b.png',
     imageAlt:
       'Module 1 Overview page in Canvas using DesignPlus, featuring a 1 of 2 progress bar, winding road aerial banner, five interactive content tabs, five numbered Module Learning Objectives mapped to CLO 1, a readings and assignment task list, and an adult-learner skip-ahead callout.',
-    summary:
-      'This module landing page brings together clean visual hierarchy and adult learning principles. DesignPlus tabs prevent scrolling fatigue by grouping four concise readings inside one anchored page, while every learning objective maps transparently to Course Learning Outcome 1.',
-    outcomesImpact:
-      'Pairs transparent CLO-to-MLO alignment with Knowles’ andragogical principles by allowing experienced faculty to test their knowledge first and revisit readings selectively.',
+    imageCaption: 'Module 1 Overview with DesignPlus tabs, progress bar, and self-pacing bypass note',
+    problemNeed:
+      'Experienced adult learners disengage when forced to click through basic content they already know, while newer learners get overwhelmed by long, scrolling LMS pages and high-stakes tests without formative practice.',
+    targetAudience:
+      'Adult learners with widely varying prior knowledge in instructional alignment, requiring both structured scaffolding for beginners and an efficient mastery path for experienced faculty.',
+    frameworks: [
+      'Knowles’ Andragogy (honoring prior knowledge and self-paced autonomy)',
+      'Mayer’s Segmenting Principle (tabbed micro-chunking to prevent scroll fatigue)',
+      'Formative retrieval practice with immediate elaborated feedback',
+      'Cognitive-demand alignment between MLO verbs and assessment tasks',
+    ],
+    tools: [
+      'Canvas Quizzes & Question Banks',
+      'Cidi Labs DesignPlus Tabs & Progress Bars',
+      'Canvas Completion Rules',
+      'Parchment Digital Badge Auto-Issuance',
+    ],
+    processSteps: [
+      {
+        step: '01',
+        heading: 'Segment Readings into Keyboard-Accessible Tabs',
+        detail:
+          'Consolidated four Module 1 readings into five DesignPlus tabs on one anchored page, paired with a visual "1 of 2" progress indicator and a 1-to-1 Tasks checklist so scope stays manageable.',
+      },
+      {
+        step: '02',
+        heading: 'Build an Adult-Learner Test-Out & Review Loop',
+        detail:
+          'Added an explicit Note inviting experienced faculty to skip ahead to the ungraded Knowledge Check, diagnose any gaps immediately, and return selectively to only the tabs they need.',
+      },
+      {
+        step: '03',
+        heading: 'Align Formative Practice Directly to Summative Mastery',
+        detail:
+          'Crafted scenario-based Quick Checks and ungraded module Knowledge Checks with coaching feedback for every distractor, then drew 20 randomized items into the Final Assessment (85% badge threshold).',
+      },
+    ],
+    deliverablesSummary:
+      'Annotated Module 1 Overview screenshot, four-stage assessment progression breakdown, and a live interactive Knowledge Check built directly from Course Mapping 101 items.',
+    evaluationOutcomes: [
+      {
+        metricOrMethod: 'Pre/Post Confidence Tracking',
+        detail:
+          'Paired the ungraded Pre-Course Survey with a required End-of-Course Survey (gating the Final Assessment) to collect complete learner perception and continuous-improvement data.',
+      },
+      {
+        metricOrMethod: 'Objective Mastery Verification',
+        detail:
+          'Verified competency through a 20-question randomized Final Assessment drawn from module Knowledge Checks with a transparent 85% mastery threshold.',
+      },
+      {
+        metricOrMethod: 'Reduced Cognitive Friction',
+        detail:
+          'Eliminated multi-page click fatigue through tabbed chunking while honoring veteran faculty time through the Knowledge Check bypass option.',
+      },
+    ],
     annotations: [
       {
         id: 'mo-1',
@@ -257,9 +433,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 50,
         y: 7,
         title: 'Visual Module Progress Bar',
-        standard: 'UDL · Executive Function',
+        principle: 'UDL · Executive Function',
         rationale:
-          'The "1 of 2" DesignPlus progress bar orients learners within the module immediately, lowering cognitive load and clarifying scope.',
+          'The "1 of 2" DesignPlus progress bar orients learners within the module immediately, reducing cognitive load and clarifying exact progress.',
       },
       {
         id: 'mo-2',
@@ -267,9 +443,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 42,
         y: 35,
         title: 'DesignPlus Tabbed Micro-Chunking',
-        standard: 'Mayer’s Segmenting Principle',
+        principle: 'Mayer’s Segmenting Principle',
         rationale:
-          'Five keyboard-accessible tabs consolidate all required readings on a single Canvas page, eliminating excessive Next-button clicking and long-page scroll fatigue.',
+          'Five keyboard-accessible tabs group all required readings on one Canvas page, preventing excessive clicking and long-page scroll fatigue.',
       },
       {
         id: 'mo-3',
@@ -277,9 +453,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 36,
         y: 54,
         title: 'Measurable MLOs Mapped to CLO 1',
-        standard: 'Bloom’s Taxonomy · Alignment',
+        principle: 'Bloom’s Taxonomy · Alignment',
         rationale:
-          'Each objective leads with an observable verb (Define, Identify, Describe, Select) and cites (CLO 1), making alignment visible to both learners and reviewers.',
+          'Every objective starts with an observable verb (Define, Identify, Describe, Select) and cites (CLO 1), making curriculum alignment transparent to learners.',
       },
       {
         id: 'mo-4',
@@ -287,9 +463,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 20,
         y: 73,
         title: '1-to-1 Readings & Tasks Alignment',
-        standard: 'Instructional Clarity',
+        principle: 'Instructional Clarity',
         rationale:
-          'Each bullet under Readings mirrors the exact tab titles above, paired clearly with the Knowledge Check so learners never guess what is required.',
+          'Each bullet under Readings matches the exact tab titles above and pairs cleanly with the Knowledge Check assignment so nothing feels ambiguous.',
       },
       {
         id: 'mo-5',
@@ -297,9 +473,9 @@ export const COURSE_WORK_SAMPLES: CourseWorkSample[] = [
         x: 48,
         y: 89,
         title: 'Andragogical Self-Pacing Note',
-        standard: 'Knowles’ Andragogy · Autonomy',
+        principle: 'Knowles’ Andragogy · Autonomy',
         rationale:
-          'Inviting experienced faculty to jump ahead to the Knowledge Check and return to instructional materials only where needed honors adult learners’ prior expertise.',
+          'Inviting experienced faculty to jump ahead to the Knowledge Check and return to instructional materials only where needed respects adult learners’ prior expertise.',
       },
     ],
   },
@@ -501,7 +677,7 @@ export const THREE_MODULE_COURSE_MAP: CourseMapModuleRow[] = [
 export const KNOWLEDGE_CHECK_DEMO: KnowledgeCheckQuestion[] = [
   {
     id: 'kc-1',
-    sourceLabel: 'Actual Quick Check Q1 · Module 1',
+    sourceLabel: 'Embedded Quick Check Q1 · Module 1',
     mloRef: 'MLO 1.1 · CLO 1',
     bloomLevel: 'Remember',
     scenario:
@@ -538,11 +714,11 @@ export const KNOWLEDGE_CHECK_DEMO: KnowledgeCheckQuestion[] = [
           'Not quite. A course map focuses on alignment, not just dates, policies, detailed instructions, or reading lists.',
       },
     ],
-    reviewTip: 'Course Content Reference: Module 1 · "What is course mapping?"',
+    reviewTip: 'Module 1 Reading Reference: "What is course mapping?"',
   },
   {
     id: 'kc-2',
-    sourceLabel: 'Actual Quick Check Q2 · Module 1',
+    sourceLabel: 'Embedded Quick Check Q2 · Module 1',
     mloRef: 'MLO 1.2 · CLO 1',
     bloomLevel: 'Understand',
     scenario:
@@ -576,7 +752,7 @@ export const KNOWLEDGE_CHECK_DEMO: KnowledgeCheckQuestion[] = [
           'While course maps help faculty during accreditation reviews, the primary student benefit is clarity and coherence.',
       },
     ],
-    reviewTip: 'Course Content Reference: Module 1 · "Why map a course?"',
+    reviewTip: 'Module 1 Reading Reference: "Why map a course?"',
   },
   {
     id: 'kc-3',
@@ -609,7 +785,7 @@ export const KNOWLEDGE_CHECK_DEMO: KnowledgeCheckQuestion[] = [
           'Measurable Bloom’s verbs actually help prevent this pitfall by clarifying exactly what skills must be taught and assessed.',
       },
     ],
-    reviewTip: 'Course Content Reference: Module 1 · "Common challenges in course planning"',
+    reviewTip: 'Module 1 Reading Reference: "Common challenges in course planning"',
   },
   {
     id: 'kc-4',
@@ -643,36 +819,63 @@ export const KNOWLEDGE_CHECK_DEMO: KnowledgeCheckQuestion[] = [
           'Summarizing definitions checks comprehension (Understand), not the creation of a campaign.',
       },
     ],
-    reviewTip: 'Course Content Reference: Module 2 · "Stage 2: Determine acceptable evidence"',
+    reviewTip: 'Module 2 Reading Reference: "Stage 2: Determine acceptable evidence"',
   },
 ];
 
-export const SFBU_ALIGNMENT = [
+export const PHILOSOPHY_PILLARS = [
   {
-    pillar: 'Transferable Canvas & DesignPlus Architecture',
-    sfbuContext:
-      'Applying to support San Francisco Bay University’s online and hybrid curricula, including scalable templates that can support programs such as MBA Pro+.',
-    evidence:
-      'Built primary DesignPlus Canvas templates across six new degree programs (B.S. Computer Science, B.S. Nursing, reduced-credit B.A.S. Business, B.Design, B.A.S. Public Safety Administration, and P.E.P.) to speed up development and standardize navigation for adult learners.',
+    index: '01',
+    title: 'Andragogy & Adult Learning Science',
+    description:
+      'Adult learners bring prior experience, clear goals, and tight schedules. Every learning experience I design states expectations upfront, connects tasks directly to real-world application, and offers flexible pacing options such as diagnostic skip-ahead paths.',
   },
   {
-    pillar: 'Practical Generative AI Integration',
-    sfbuContext:
-      'Ready to collaborate with SFBU faculty on practical, ethical AI workflows tailored to career-focused programs.',
-    evidence:
-      'Served on Yavapai College’s Institutional AI Task Force shaping andragogical AI guidelines, co-created the Course Map Coach custom AI bot for faculty, co-authored a 2026 DOERS OER + GenAI case study, and led workshops on custom bots and AI course mapping.',
+    index: '02',
+    title: 'Universal Design & Inclusive Access',
+    description:
+      'Accessibility and equity belong in the blueprint, not as an afterthought. I build WCAG 2.1 AA compliance, semantic HTML structure, UDL flexibility, and zero-cost OER pathways directly into course templates so every learner has equitable access from day one.',
   },
   {
-    pillar: 'Quality Matters & Backward-Design Alignment',
-    sfbuContext:
-      'Bringing structured course mapping, measurable outcomes, and aligned assessment practices to faculty partnerships.',
+    index: '03',
+    title: 'Collaborative SME Coaching',
+    description:
+      'Having taught as an adjunct professor since 2019, I partner with Subject Matter Experts as an ally rather than a gatekeeper. Structured course maps, development guides, and iterative coaching turn faculty expertise into cohesive online courses.',
+  },
+  {
+    index: '04',
+    title: 'Practical Generative AI & Evaluation',
+    description:
+      'From serving on an institutional AI Task Force to co-creating custom course-mapping bots and measuring outcomes via pre/post surveys, I adopt emerging tools purposefully and evaluate whether each learning experience delivers measurable results.',
+  },
+];
+
+export const CORE_CAPABILITIES = [
+  {
+    pillar: 'Scalable Canvas & DesignPlus Architecture',
+    focusArea:
+      'Designing online and hybrid curricula with standardized, reusable LMS blueprints tailored for building courses in an AI-enabled environment.',
+    evidence:
+      'Built primary DesignPlus Canvas templates across six new degree programs (B.S. Computer Science, B.S. Nursing, reduced-credit B.A.S. Business, B.Design, B.A.S. Public Safety Administration, and P.E.P.) to speed up development and standardize navigation.',
+  },
+  {
+    pillar: 'Building Courses in an AI-Enabled Environment',
+    focusArea:
+      'Collaborating with faculty and academic leaders to embed practical, ethical generative AI workflows into course mapping, writing instruction, and career-focused programs.',
+    evidence:
+      'Served on Yavapai College’s Institutional AI Task Force shaping andragogical AI guidelines, co-created the Course Map Coach custom AI bot, co-authored a 2026 DOERS OER + GenAI case study, and led faculty workshops on custom bots and AI course mapping.',
+  },
+  {
+    pillar: 'Quality Management & Backward-Design Alignment',
+    focusArea:
+      'Bringing structured course mapping, measurable learning outcomes, and aligned assessment practices to collaborative faculty partnerships.',
     evidence:
       'Quality Matters Certified Peer Reviewer, Facilitator, and former QM Coordinator who managed departmental evaluations for 65+ online courses and built an integrative ID-SME coaching workflow.',
   },
   {
     pillar: 'WCAG 2.1 AA Federal Accessibility Workflows',
-    sfbuContext:
-      'Committed to proactive digital accessibility auditing, course remediation, and practical faculty coaching.',
+    focusArea:
+      'Embedding proactive digital accessibility auditing, course remediation, and practical faculty coaching across the full course lifecycle.',
     evidence:
       'Embedded Federal Final Rule accessibility standards into the course build lifecycle using UDOIT and Canvas Accessibility Checker, both building accessible templates and training faculty on remediation.',
   },

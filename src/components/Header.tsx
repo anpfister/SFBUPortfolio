@@ -1,21 +1,20 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { CANDIDATE } from '../data/portfolioData';
-import type { DocumentTabId } from '../data/portfolioData';
 
 interface HeaderProps {
-  onOpenDocuments: (tab: DocumentTabId) => void;
+  onOpenResume: () => void;
 }
 
 const NAV_LINKS = [
-  { label: 'Course Design', href: '#course-design' },
-  { label: 'Assessment', href: '#assessment-design' },
-  { label: 'SFBU Fit', href: '#sfbu-alignment' },
+  { label: 'Work', href: '#work' },
+  { label: 'Case Studies', href: '#case-studies' },
+  { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Header({ onOpenDocuments }: HeaderProps) {
+export default function Header({ onOpenResume }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -57,7 +56,7 @@ export default function Header({ onOpenDocuments }: HeaderProps) {
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => onOpenDocuments('resume')}
+              onClick={onOpenResume}
               className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-[#1E3F66] hover:bg-[#152E4D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
               View Resume
@@ -98,11 +97,11 @@ export default function Header({ onOpenDocuments }: HeaderProps) {
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
-                  onOpenDocuments('resume');
+                  onOpenResume();
                 }}
                 className="w-full py-2.5 px-4 text-sm font-medium text-white bg-[#1E3F66] hover:bg-[#152E4D] rounded-lg transition-colors cursor-pointer"
               >
-                View Resume &amp; Cover Letter
+                View Resume
               </button>
             </div>
           </nav>

@@ -3,9 +3,9 @@ import { ArrowDown, ArrowUp, ChevronsUp } from 'lucide-react';
 
 const SECTIONS = [
   { id: 'top', label: 'Overview' },
-  { id: 'course-design', label: 'Course Design' },
-  { id: 'assessment-design', label: 'Assessment' },
-  { id: 'sfbu-alignment', label: 'SFBU Fit' },
+  { id: 'work', label: 'Work' },
+  { id: 'case-studies', label: 'Case Studies' },
+  { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];

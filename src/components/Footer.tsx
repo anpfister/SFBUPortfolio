@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { Check, Copy, Download, Mail } from 'lucide-react';
 import { CANDIDATE } from '../data/portfolioData';
-import type { DocumentTabId } from '../data/portfolioData';
 
 interface FooterProps {
-  onOpenDocuments: (tab: DocumentTabId) => void;
+  onOpenResume: () => void;
 }
 
-export default function Footer({ onOpenDocuments }: FooterProps) {
+export default function Footer({ onOpenResume }: FooterProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -25,20 +24,21 @@ export default function Footer({ onOpenDocuments }: FooterProps) {
       <div className="max-w-[1200px] mx-auto px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-12 border-b border-neutral-200">
           <div className="lg:col-span-7">
-            <p className="text-sm font-medium text-[#1E3F66] mb-2">Contact &amp; Application Packet</p>
+            <p className="text-sm font-medium text-[#1E3F66] mb-2">Contact &amp; Resume</p>
             <h2 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium mb-4">
-              Let’s discuss how I can support San Francisco Bay University’s learners and faculty.
+              Let’s discuss how I can support your learners, faculty, and online programs.
             </h2>
             <p className="text-sm leading-relaxed text-[#4B5563] max-w-xl">
-              Available for remote instructional design collaboration with SFBU’s faculty and
-              academic teams.
+              Available for remote instructional design collaboration across higher education and
+              adult learning teams. Professional references available upon request alongside my
+              resume.
             </p>
           </div>
 
           <div className="lg:col-span-5 flex flex-col gap-4 lg:items-end">
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href={`mailto:${CANDIDATE.email}?subject=SFBU%20Instructional%20Designer%20Interview`}
+                href={`mailto:${CANDIDATE.email}?subject=Instructional%20Designer%20Inquiry`}
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#1E3F66] hover:bg-[#152E4D] rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
@@ -83,21 +83,14 @@ export default function Footer({ onOpenDocuments }: FooterProps) {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2">
               <button
                 type="button"
-                onClick={() => onOpenDocuments('resume')}
+                onClick={onOpenResume}
                 className="text-xs font-semibold text-[#1E3F66] hover:underline cursor-pointer"
               >
                 Preview Resume
               </button>
-              <button
-                type="button"
-                onClick={() => onOpenDocuments('cover-letter')}
-                className="text-xs font-semibold text-[#1E3F66] hover:underline cursor-pointer"
-              >
-                Preview Cover Letter
-              </button>
               <a
                 href={CANDIDATE.resumePdf}
-                download="An_Pfister_Resume_SFBU_Instructional_Design.pdf"
+                download="An_Pfister_Instructional_Design_Resume.pdf"
                 className="inline-flex items-center gap-1 text-xs font-medium text-[#4B5563] hover:text-[#111827]"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
