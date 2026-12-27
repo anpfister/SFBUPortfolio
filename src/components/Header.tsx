@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { CANDIDATE } from '../data/portfolioData';
 
@@ -7,15 +7,40 @@ interface HeaderProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Work', href: '#work' },
-  { label: 'Case Studies', href: '#case-studies' },
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
+  { id: 'work', label: 'Work', href: '#work' },
+  { id: 'case-studies', label: 'Case Studies', href: '#case-studies' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 export default function Header({ onOpenResume }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 140;
+      let current = '';
+
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (el && scrollPosition >= el.offsetTop) {
+          current = link.id;
+        }
+      }
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+        current = 'contact';
+      }
+
+      setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <>
@@ -36,20 +61,28 @@ export default function Header({ onOpenResume }: HeaderProps) {
             {CANDIDATE.name}
           </a>
 
-          {/* Zone 2: 5 clean single-line navigation links */}
+          {/* Zone 2: 5 clean single-line navigation links with active section indicator */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#4B5563]"
+            className="hidden md:flex items-center gap-7 text-sm font-medium h-full"
           >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="whitespace-nowrap shrink-0 py-1 hover:text-[#111827] underline-offset-4 hover:underline decoration-[#1E3F66]/50 transition-colors duration-150"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`whitespace-nowrap shrink-0 h-full inline-flex items-center border-b-2 transition-colors duration-150 ${
+                    isActive
+                      ? 'border-[#1E3F66] text-[#1E3F66] font-semibold'
+                      : 'border-transparent text-[#4B5563] hover:text-[#111827] hover:border-neutral-300'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Zone 3: Single primary action (desktop) + mobile menu toggle */}
@@ -82,16 +115,24 @@ export default function Header({ onOpenResume }: HeaderProps) {
             aria-label="Mobile navigation"
             className="md:hidden border-t border-neutral-200 bg-white px-6 py-4 space-y-1"
           >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="block py-2.5 text-base font-medium text-[#111827] hover:text-[#1E3F66] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={`block py-2.5 px-3 rounded-lg text-base font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#EEF3F8] text-[#1E3F66] font-semibold'
+                      : 'text-[#111827] hover:text-[#1E3F66]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
             <div className="pt-3 border-t border-neutral-200 mt-2">
               <button
                 type="button"

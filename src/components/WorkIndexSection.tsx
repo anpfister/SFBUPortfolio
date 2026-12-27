@@ -14,10 +14,26 @@ export default function WorkIndexSection({
   onOpenLightbox,
 }: WorkIndexSectionProps) {
   return (
-    <section id="work" className="py-16 lg:py-24 border-t border-neutral-200 bg-[#F8FAFC]">
+    <section
+      id="work"
+      className="scroll-mt-16 py-20 lg:py-28 border-t-2 border-[#1E3F66]/20 bg-[#EFF4F9]"
+    >
       <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
+        {/* Section Chapter Header */}
+        <div className="flex items-center gap-4 mb-10">
+          <span className="font-mono tabular-nums text-xs font-semibold tracking-wider text-white bg-[#1E3F66] px-2.5 py-1 rounded-md shrink-0">
+            01
+          </span>
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3F66] shrink-0">
+            Work
+          </span>
+          <div className="h-px bg-[#1E3F66]/20 flex-1" aria-hidden="true" />
+          <span className="hidden sm:inline text-xs font-mono text-[#4B5563] shrink-0">
+            3 Selected Projects
+          </span>
+        </div>
+
         <div className="max-w-2xl mb-10">
-          <p className="text-sm font-medium text-[#1E3F66] mb-2">01. Selected Work</p>
           <h2 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium mb-3">
             Featured Instructional Design Projects
           </h2>
@@ -35,8 +51,8 @@ export default function WorkIndexSection({
             return (
               <article
                 key={study.id}
-                className={`bg-white border rounded-2xl overflow-hidden flex flex-col transition-colors duration-150 ${
-                  isSelected ? 'border-[#1E3F66]/55' : 'border-neutral-200 hover:border-neutral-300'
+                className={`bg-white border rounded-2xl overflow-hidden flex flex-col shadow-xs transition-colors duration-150 ${
+                  isSelected ? 'border-[#1E3F66]/65' : 'border-[#1E3F66]/15 hover:border-[#1E3F66]/35'
                 }`}
               >
                 {/* Scannable High-Res Thumbnail */}

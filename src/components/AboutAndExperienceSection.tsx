@@ -24,13 +24,27 @@ export default function AboutAndExperienceSection({
   return (
     <>
       {/* Section 03: About & Design Philosophy */}
-      <section id="about" className="py-16 lg:py-24 border-t border-neutral-200 bg-[#F8FAFC]">
+      <section
+        id="about"
+        className="scroll-mt-16 py-20 lg:py-28 border-t-2 border-neutral-300/80 bg-[#F3F2EE]"
+      >
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 mb-14 border-b border-neutral-200">
+          {/* Section Chapter Header */}
+          <div className="flex items-center gap-4 mb-10">
+            <span className="font-mono tabular-nums text-xs font-semibold tracking-wider text-white bg-[#1E3F66] px-2.5 py-1 rounded-md shrink-0">
+              03
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3F66] shrink-0">
+              About
+            </span>
+            <div className="h-px bg-neutral-300 flex-1" aria-hidden="true" />
+            <span className="hidden sm:inline text-xs font-mono text-[#4B5563] shrink-0">
+              Philosophy &amp; Core Capabilities
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 mb-14 border-b border-neutral-300/80">
             <div className="lg:col-span-5">
-              <p className="text-sm font-medium text-[#1E3F66] mb-2">
-                03. About &amp; Design Philosophy
-              </p>
               <h2 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium mb-4">
                 How I Approach Learning Problems
               </h2>
@@ -46,7 +60,7 @@ export default function AboutAndExperienceSection({
               {PHILOSOPHY_PILLARS.map((pillar) => (
                 <div
                   key={pillar.index}
-                  className="p-5 rounded-xl bg-white border border-neutral-200 space-y-2"
+                  className="p-5 rounded-xl bg-white border border-neutral-200/90 shadow-xs space-y-2"
                 >
                   <p className="font-mono tabular-nums text-xs font-medium text-[#1E3F66]">
                     {pillar.index}
@@ -116,13 +130,27 @@ export default function AboutAndExperienceSection({
       </section>
 
       {/* Section 04: Experience, Education & Scholarship */}
-      <section id="experience" className="py-16 lg:py-24 border-t border-neutral-200 bg-white">
+      <section
+        id="experience"
+        className="scroll-mt-16 py-20 lg:py-28 border-t-2 border-[#1E3F66]/20 bg-white"
+      >
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
+          {/* Section Chapter Header */}
+          <div className="flex items-center gap-4 mb-10">
+            <span className="font-mono tabular-nums text-xs font-semibold tracking-wider text-white bg-[#1E3F66] px-2.5 py-1 rounded-md shrink-0">
+              04
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3F66] shrink-0">
+              Experience
+            </span>
+            <div className="h-px bg-neutral-200 flex-1" aria-hidden="true" />
+            <span className="hidden sm:inline text-xs font-mono text-[#4B5563] shrink-0">
+              Background, Teaching &amp; Scholarship
+            </span>
+          </div>
+
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#1E3F66] mb-2">
-                04. Background &amp; Credentials
-              </p>
               <h2 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium">
                 Higher Education Leadership &amp; Scholarship
               </h2>

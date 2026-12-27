@@ -75,12 +75,28 @@ export default function CaseStudyShowcase({
   const nextStudy = CASE_STUDIES[(currentStudyIndex + 1) % CASE_STUDIES.length];
 
   return (
-    <section id="case-studies" className="py-16 lg:py-24 border-t border-neutral-200 bg-white">
+    <section
+      id="case-studies"
+      className="scroll-mt-16 py-20 lg:py-28 border-t-2 border-[#1E3F66]/20 bg-white"
+    >
       <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
+        {/* Section Chapter Header */}
+        <div className="flex items-center gap-4 mb-10">
+          <span className="font-mono tabular-nums text-xs font-semibold tracking-wider text-white bg-[#1E3F66] px-2.5 py-1 rounded-md shrink-0">
+            02
+          </span>
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3F66] shrink-0">
+            Case Studies
+          </span>
+          <div className="h-px bg-neutral-200 flex-1" aria-hidden="true" />
+          <span className="hidden sm:inline text-xs font-mono text-[#4B5563] shrink-0">
+            Interactive Evidence &amp; Rationale
+          </span>
+        </div>
+
         {/* Section Heading + Quick-Jump Case Study Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-neutral-200">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#1E3F66] mb-2">02. Case Studies</p>
             <h2 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium">
               Design Process, Rationale &amp; Evidence
             </h2>
