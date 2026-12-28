@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 import { CANDIDATE } from '../data/portfolioData';
 import type { PageId } from '../data/portfolioData';
 
@@ -36,13 +37,14 @@ export default function Header({ activePage, onNavigate, onOpenResume }: HeaderP
 
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single text element wordmark */}
+          {/* Zone 1: Minimalist AP mark + wordmark */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, 'home')}
-            className="font-serif text-xl font-semibold tracking-tight text-[#111827] whitespace-nowrap shrink-0 hover:text-[#1E3F66] transition-colors duration-150"
+            className="inline-flex items-center gap-2.5 font-serif text-xl font-semibold tracking-tight text-[#111827] whitespace-nowrap shrink-0 hover:text-[#1E3F66] transition-colors duration-150"
           >
-            {CANDIDATE.name}
+            <BrandLogo className="w-7 h-7 shrink-0" />
+            <span>{CANDIDATE.name}</span>
           </a>
 
           {/* Zone 2: 4 clean single-line page navigation links */}
