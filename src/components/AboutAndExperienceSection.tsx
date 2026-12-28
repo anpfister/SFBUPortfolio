@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileText } from 'lucide-react';
+import { ArrowLeft, ArrowRight, FileText } from 'lucide-react';
 import {
   ADJUNCT_TEACHING,
   CERTIFICATIONS,
@@ -12,42 +12,77 @@ import {
 
 interface AboutAndExperienceSectionProps {
   onOpenResume: () => void;
+  onNavigateHome: () => void;
+  onNavigateContact: () => void;
 }
 
 type CredentialTab = 'experience' | 'education' | 'publications';
 
 export default function AboutAndExperienceSection({
   onOpenResume,
+  onNavigateHome,
+  onNavigateContact,
 }: AboutAndExperienceSectionProps) {
   const [credentialTab, setCredentialTab] = useState<CredentialTab>('experience');
 
   return (
     <>
-      {/* Section 03: About & Design Philosophy */}
-      <section
-        id="about"
-        className="scroll-mt-16 py-20 lg:py-28 border-t-2 border-neutral-300/80 bg-[#F3F2EE]"
-      >
+      {/* Section 03A: About & Design Philosophy */}
+      <section id="about" className="py-14 lg:py-20 bg-[#F3F2EE]">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
+          {/* Quiet Page Breadcrumb + In-Page Jump Links */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <button
+              type="button"
+              onClick={onNavigateHome}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4B5563] hover:text-[#1E3F66] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Back to Home</span>
+            </button>
+
+            <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#4B5563]">
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById('capabilities')?.scrollIntoView({ behavior: 'smooth' })
+                }
+                className="hover:text-[#1E3F66] underline underline-offset-4 decoration-neutral-300 hover:decoration-[#1E3F66] cursor-pointer"
+              >
+                Jump to Core Capabilities
+              </button>
+              <span aria-hidden="true" className="text-neutral-400">·</span>
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })
+                }
+                className="hover:text-[#1E3F66] underline underline-offset-4 decoration-neutral-300 hover:decoration-[#1E3F66] cursor-pointer"
+              >
+                Jump to Experience &amp; Scholarship
+              </button>
+            </div>
+          </div>
+
           {/* Section Chapter Header */}
           <div className="flex items-center gap-4 mb-10">
             <span className="font-mono tabular-nums text-xs font-semibold tracking-wider text-white bg-[#1E3F66] px-2.5 py-1 rounded-md shrink-0">
               03
             </span>
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3F66] shrink-0">
-              About
+              About &amp; Experience
             </span>
             <div className="h-px bg-neutral-300 flex-1" aria-hidden="true" />
             <span className="hidden sm:inline text-xs font-mono text-[#4B5563] shrink-0">
-              Philosophy &amp; Core Capabilities
+              Philosophy, Capabilities &amp; Credentials
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 mb-14 border-b border-neutral-300/80">
             <div className="lg:col-span-5">
-              <h2 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium mb-4">
+              <h1 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium mb-4">
                 How I Approach Learning Problems
-              </h2>
+              </h1>
               <p className="text-[15px] leading-relaxed text-[#4B5563]">
                 My background combines an M.Ed. in Educational Technology (Adult Learning &amp;
                 Training), a Juris Doctor, and active college teaching since 2019. That perspective
@@ -75,7 +110,7 @@ export default function AboutAndExperienceSection({
           </div>
 
           {/* Core Capabilities: Building Courses in an AI-Enabled Environment */}
-          <div>
+          <div id="capabilities" className="scroll-mt-20">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold text-[#1E3F66] mb-1.5">
@@ -129,23 +164,23 @@ export default function AboutAndExperienceSection({
         </div>
       </section>
 
-      {/* Section 04: Experience, Education & Scholarship */}
+      {/* Section 03B: Experience, Education & Scholarship */}
       <section
         id="experience"
-        className="scroll-mt-16 py-20 lg:py-28 border-t-2 border-[#1E3F66]/20 bg-white"
+        className="scroll-mt-16 py-16 lg:py-24 border-t-2 border-[#1E3F66]/20 bg-white"
       >
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
           {/* Section Chapter Header */}
           <div className="flex items-center gap-4 mb-10">
-            <span className="font-mono tabular-nums text-xs font-semibold tracking-wider text-white bg-[#1E3F66] px-2.5 py-1 rounded-md shrink-0">
-              04
+            <span className="font-mono tabular-nums text-xs font-semibold tracking-wider text-[#1E3F66] bg-[#EEF3F8] border border-[#1E3F66]/20 px-2.5 py-1 rounded-md shrink-0">
+              03B
             </span>
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3F66] shrink-0">
-              Experience
+              Experience &amp; Credentials
             </span>
             <div className="h-px bg-neutral-200 flex-1" aria-hidden="true" />
             <span className="hidden sm:inline text-xs font-mono text-[#4B5563] shrink-0">
-              Background, Teaching &amp; Scholarship
+              Leadership, Teaching &amp; 2026 Scholarship
             </span>
           </div>
 
@@ -327,6 +362,25 @@ export default function AboutAndExperienceSection({
               </div>
             </div>
           )}
+          <div className="mt-12 pt-8 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={onNavigateHome}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4B5563] hover:text-[#1E3F66] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Return to Home</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onNavigateContact}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#1E3F66] bg-[#EEF3F8] hover:bg-[#dfe9f3] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Next Page: Contact &amp; Resume</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </section>
     </>

@@ -31,13 +31,16 @@ export default function HeroSection({ onOpenResume, onOpenLightbox }: HeroSectio
             </div>
 
             <div className="flex flex-wrap items-center gap-5 pt-2">
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#1E3F66] hover:bg-[#152E4D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#1E3F66] hover:bg-[#152E4D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Explore Selected Work</span>
                 <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+              </button>
 
               <button
                 type="button"

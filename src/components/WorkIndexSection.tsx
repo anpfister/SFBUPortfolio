@@ -6,17 +6,19 @@ interface WorkIndexSectionProps {
   activeCaseStudyId: CaseStudy['id'];
   onJumpToCaseStudy: (id: CaseStudy['id']) => void;
   onOpenLightbox: (study: CaseStudy) => void;
+  onViewAllCaseStudies: () => void;
 }
 
 export default function WorkIndexSection({
   activeCaseStudyId,
   onJumpToCaseStudy,
   onOpenLightbox,
+  onViewAllCaseStudies,
 }: WorkIndexSectionProps) {
   return (
     <section
       id="work"
-      className="scroll-mt-16 py-20 lg:py-28 border-t-2 border-[#1E3F66]/20 bg-[#EFF4F9]"
+      className="scroll-mt-16 py-20 lg:py-24 border-t-2 border-[#1E3F66]/20 bg-[#EFF4F9]"
     >
       <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
         {/* Section Chapter Header */}
@@ -25,24 +27,35 @@ export default function WorkIndexSection({
             01
           </span>
           <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3F66] shrink-0">
-            Work
+            Selected Work
           </span>
           <div className="h-px bg-[#1E3F66]/20 flex-1" aria-hidden="true" />
           <span className="hidden sm:inline text-xs font-mono text-[#4B5563] shrink-0">
-            3 Selected Projects
+            3 Featured Projects
           </span>
         </div>
 
-        <div className="max-w-2xl mb-10">
-          <h2 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium mb-3">
-            Featured Instructional Design Projects
-          </h2>
-          <p className="text-[15px] leading-relaxed text-[#4B5563]">
-            Three end-to-end artifacts from{' '}
-            <span className="font-medium text-[#111827]">Course Mapping 101</span> covering course
-            page architecture, backward-design mapping, and andragogical assessment. Select any
-            project to jump straight into its structured case study and interactive evidence.
-          </p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium mb-3">
+              Featured Instructional Design Projects
+            </h2>
+            <p className="text-[15px] leading-relaxed text-[#4B5563]">
+              Three end-to-end artifacts from{' '}
+              <span className="font-medium text-[#111827]">Course Mapping 101</span> covering course
+              page architecture, backward-design mapping, and andragogical assessment. Select any
+              project to open its dedicated case study and interactive evidence.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onViewAllCaseStudies}
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#1E3F66] bg-white border border-[#1E3F66]/25 hover:border-[#1E3F66] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto cursor-pointer"
+          >
+            <span>Open Case Studies</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

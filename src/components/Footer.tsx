@@ -1,125 +1,102 @@
-import { useState } from 'react';
-import { Check, Copy, Download, Mail } from 'lucide-react';
+import { ArrowRight, Download, Mail } from 'lucide-react';
 import { CANDIDATE } from '../data/portfolioData';
+import type { PageId } from '../data/portfolioData';
 
 interface FooterProps {
+  activePage: PageId;
+  onNavigate: (page: PageId) => void;
   onOpenResume: () => void;
 }
 
-export default function Footer({ onOpenResume }: FooterProps) {
-  const [copied, setCopied] = useState(false);
+const FOOTER_NAV: { id: PageId; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'case-studies', label: 'Case Studies' },
+  { id: 'about', label: 'About & Experience' },
+  { id: 'contact', label: 'Contact' },
+];
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(CANDIDATE.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
-    } catch {
-      setCopied(false);
-    }
-  };
+export default function Footer({ activePage, onNavigate, onOpenResume }: FooterProps) {
+  const isContactPage = activePage === 'contact';
+
+  if (isContactPage) {
+    return (
+      <footer className="border-t border-neutral-200 bg-[#F8FAFC]">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#4B5563]">
+          <p>{CANDIDATE.fullName} · Instructional Design Portfolio</p>
+          <p>Designed with WCAG 2.1 AA contrast, keyboard navigation, and semantic structure.</p>
+        </div>
+      </footer>
+    );
+  }
 
   return (
-    <footer
-      id="contact"
-      className="scroll-mt-16 border-t-2 border-[#0F233A] bg-[#162F4D] text-white"
-    >
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-8 py-20 lg:py-24">
-        {/* Section Chapter Header */}
-        <div className="flex items-center gap-4 mb-10">
-          <span className="font-mono tabular-nums text-xs font-semibold tracking-wider text-[#162F4D] bg-white px-2.5 py-1 rounded-md shrink-0">
-            05
-          </span>
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-white/95 shrink-0">
-            Contact
-          </span>
-          <div className="h-px bg-white/20 flex-1" aria-hidden="true" />
-          <span className="hidden sm:inline text-xs font-mono text-white/75 shrink-0">
-            Remote Collaboration &amp; Resume
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-12 border-b border-white/15">
-          <div className="lg:col-span-7">
-            <h2 className="font-serif text-3xl lg:text-4xl tracking-tight text-white font-medium mb-4">
-              Let’s discuss how I can support your learners, faculty, and online programs.
-            </h2>
-            <p className="text-sm leading-relaxed text-[#CBD5E1] max-w-xl">
-              Available for remote instructional design collaboration across higher education and
-              adult learning teams. Professional references available upon request alongside my
-              resume.
+    <footer className="border-t-2 border-[#0F233A] bg-[#162F4D] text-white">
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-8 py-12 lg:py-14">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-8 border-b border-white/15">
+          <div className="max-w-xl">
+            <p className="font-serif text-2xl font-medium text-white mb-2">
+              Available for remote instructional design collaboration.
+            </p>
+            <p className="text-xs leading-relaxed text-[#CBD5E1]">
+              {CANDIDATE.fullName} · {CANDIDATE.location} · {CANDIDATE.phone}
             </p>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col gap-4 lg:items-end">
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${CANDIDATE.email}?subject=Instructional%20Designer%20Inquiry`}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#162F4D] bg-white hover:bg-[#EEF3F8] rounded-lg transition-colors whitespace-nowrap shrink-0"
-              >
-                <Mail className="w-4 h-4" aria-hidden="true" />
-                <span>{CANDIDATE.email}</span>
-              </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${CANDIDATE.email}?subject=Instructional%20Designer%20Inquiry`}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#162F4D] bg-white hover:bg-[#EEF3F8] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{CANDIDATE.email}</span>
+            </a>
 
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-white bg-white/10 border border-white/25 hover:bg-white/20 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                aria-label="Copy email address to clipboard"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-white" aria-hidden="true" />
-                    <span className="text-white">Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-white/80" aria-hidden="true" />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#CBD5E1]">
-              <span>{CANDIDATE.phone}</span>
-              <span aria-hidden="true" className="text-white/40">·</span>
-              <a
-                href={CANDIDATE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white underline underline-offset-4"
-              >
-                {CANDIDATE.linkedinLabel}
-              </a>
-              <span aria-hidden="true" className="text-white/40">·</span>
-              <span>{CANDIDATE.location}</span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="text-xs font-semibold text-white hover:underline cursor-pointer"
-              >
-                Preview Resume
-              </button>
-              <a
-                href={CANDIDATE.resumePdfDownloadUrl}
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#CBD5E1] hover:text-white"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Download PDF</span>
-              </a>
-            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium text-white bg-white/10 border border-white/25 hover:bg-white/20 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Contact Page</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
-        {/* Quiet Copyright & Accessibility Colophon */}
-        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#CBD5E1]">
-          <p>{CANDIDATE.fullName} · Instructional Design Portfolio</p>
-          <p>Designed with WCAG 2.1 AA contrast, keyboard navigation, and semantic structure.</p>
+        <div className="pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[#CBD5E1]">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {FOOTER_NAV.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className={`transition-colors cursor-pointer ${
+                  activePage === item.id ? 'text-white font-semibold' : 'hover:text-white'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+            <span aria-hidden="true" className="text-white/30">·</span>
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="hover:text-white cursor-pointer"
+            >
+              Preview Resume
+            </button>
+            <a
+              href={CANDIDATE.resumePdfDownloadUrl}
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-white"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Download PDF</span>
+            </a>
+          </nav>
+
+          <p className="text-[#CBD5E1]/90">
+            WCAG 2.1 AA · Semantic HTML · Keyboard Accessible
+          </p>
         </div>
       </div>
     </footer>

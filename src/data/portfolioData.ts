@@ -83,6 +83,8 @@ export interface ExperienceItem {
   }[];
 }
 
+export type PageId = 'home' | 'case-studies' | 'about' | 'contact';
+
 export const CANDIDATE = {
   name: 'An Pfister',
   credentials: 'M.Ed., J.D.',

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Eye,
@@ -21,6 +22,8 @@ interface CaseStudyShowcaseProps {
   activeCaseStudyId: CaseStudy['id'];
   onSelectCaseStudy: (id: CaseStudy['id']) => void;
   onOpenLightbox: (study: CaseStudy) => void;
+  onNavigateHome: () => void;
+  onNavigateAbout: () => void;
 }
 
 type ModuleFilter = 'all' | 'module-1' | 'module-2' | 'module-3';
@@ -29,6 +32,8 @@ export default function CaseStudyShowcase({
   activeCaseStudyId,
   onSelectCaseStudy,
   onOpenLightbox,
+  onNavigateHome,
+  onNavigateAbout,
 }: CaseStudyShowcaseProps) {
   const activeStudy = CASE_STUDIES.find((s) => s.id === activeCaseStudyId) ?? CASE_STUDIES[0];
 
@@ -75,11 +80,20 @@ export default function CaseStudyShowcase({
   const nextStudy = CASE_STUDIES[(currentStudyIndex + 1) % CASE_STUDIES.length];
 
   return (
-    <section
-      id="case-studies"
-      className="scroll-mt-16 py-20 lg:py-28 border-t-2 border-[#1E3F66]/20 bg-white"
-    >
+    <section id="case-studies" className="py-14 lg:py-20 bg-white">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
+        {/* Quiet Page Breadcrumb */}
+        <div className="mb-8">
+          <button
+            type="button"
+            onClick={onNavigateHome}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4B5563] hover:text-[#1E3F66] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Back to Home</span>
+          </button>
+        </div>
+
         {/* Section Chapter Header */}
         <div className="flex items-center gap-4 mb-10">
           <span className="font-mono tabular-nums text-xs font-semibold tracking-wider text-white bg-[#1E3F66] px-2.5 py-1 rounded-md shrink-0">
@@ -97,9 +111,9 @@ export default function CaseStudyShowcase({
         {/* Section Heading + Quick-Jump Case Study Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-neutral-200">
           <div className="max-w-2xl">
-            <h2 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium">
+            <h1 className="font-serif text-3xl lg:text-4xl tracking-tight text-[#111827] font-medium">
               Design Process, Rationale &amp; Evidence
-            </h2>
+            </h1>
           </div>
 
           <div
@@ -735,19 +749,25 @@ export default function CaseStudyShowcase({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-neutral-200">
-            <p className="text-xs text-[#4B5563]">
-              Viewing Case Study {activeStudy.index} of 0{CASE_STUDIES.length}
-            </p>
+            <button
+              type="button"
+              onClick={onNavigateAbout}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4B5563] hover:text-[#1E3F66] transition-colors cursor-pointer"
+            >
+              <span>Next Page: About &amp; Experience</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+
             <button
               type="button"
               onClick={() => {
                 onSelectCaseStudy(nextStudy.id);
-                document.getElementById('case-studies')?.scrollIntoView({ behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#1E3F66] bg-[#EEF3F8] hover:bg-[#dfe9f3] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>
-                Next: {nextStudy.index}. {nextStudy.shortTitle}
+                Next Case Study: {nextStudy.index}. {nextStudy.shortTitle}
               </span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
